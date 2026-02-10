@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: mydeployyellow
+  namespace: dev 
+spec:
+  minReadySeconds: 5
+  replicas: 4
+  selector:
+    matchLabels:
+      app: yellow-app  
+  strategy:
+    type:  RollingUpdate
+    rollingUpdate: 
+      maxSurge: 25% 
+      maxUnavailable: 25%    
+  template:
+    metadata:
+      name: mypod-level-metdata
+      labels:
+        app: yellow-app
+    spec:
+      containers:
+        - name: yellow-container
+          image: longflew/ingress:YELLOWPAGE
+          ports:
+            - containerPort: 80         
